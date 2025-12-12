@@ -1,0 +1,49 @@
+1)Tdust
+    - Computes dust temperature (K) using an empirical relation from Magnelli+2018. 
+         Depends on redshift, SFR, and stellar mass
+2)Luminosity relations for Dustpedia galaxies
+    {Labs_Lsol(), LFIR_Lsol(), Lobs_old__Lsol(...), L3000K__Lsol(), L4000K__Lsol(),  Lobs_young__Lsol(), L7500K__Lsol(), LUV__Lsol()}
+    - These functions convert galaxy properties (SFR, M*) into effective luminosities used for radiation fields.
+3) Photon number density functions(planck's Law)
+    {dndEphot_BB__cmm3GeVm1(),dndEphot_modBB__cmm3GeVm1() }
+    - returns blackbody photon number density spectrum(and modified{by multiplying by power Law}) at energy E for a given temperature
+4) UV Mattis/ Driane spectrum
+    - piecewise defined photon density spectrum for the UV radiation field modeled by Mattis(Draune-like)
+    - depends on wavelength ranges
+5) blackbody helper functions
+    {dndE_BB__cmm3GeVm1(), dndE_modBB__cmm3GeVm1()}
+    - same as earlier planck functions but temperature is passed directly
+    Used in total radiation calculations below
+6) radiation energy densities
+    {u_rad_BB__GeVcmm3(),u_rad_modBB__GeVcmm3(), u_rad_UVMattis__GeVcmm3() }
+    - computes energy density for BB, modified BB and UV mattis fields
+7) Peak energy of blackbody spectra
+    {E_BB_peak__GeV(), E_modBB_peak_GeV()}
+    - Returns the energy where the Planck or modified spectrum peaks.
+    useful for plotting
+8) Dilution factor
+    C_dil
+    - Converts intrinsic luminosity into actual radiation density inside galaxy by spreading light over its geometry
+9) Compute all 5 dilution factors at once
+    Cdil 
+    - Given galaxy properties (T, dust T, M*, SFR, size), compute 5 dilution factors:
+        - FIR
+        - 3000K
+        - 4000K
+        - 7500K
+        - UV Mattis
+    this is the radiation-field setup for a galaxy
+10) Total photon number density spectrum
+    -main function
+    - constructs the entire radiation of a galaxy by summing:
+        - CMB blackbody
+        - FIR modified blackbody
+        - 3000K blackbody
+        - 4000K blackbody
+        - 7500K blackbody
+        - UV Mattis field
+    - All multiplied by appropriate dilution factors.
+    - This will be used for IC scattering
+11) photon number helper functions
+    {dndEphot_CMB__cmm3GeVm1(), dndEphot_FIR__cmm3GeVm1(), dndEphot_3000__cmm3GeVm1(), dndEphot_4000__cmm3GeVm1(), dndEphot_7500__cmm3GeVm1(), dndEphot_UV__cmm3GeVm1()}
+    - returns photon number density for debugging/plotting.

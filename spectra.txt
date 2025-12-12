@@ -1,0 +1,86 @@
+1) Initialising and data loading: (EBL and galaxy input files[for the four key params])
+    - sets up 20 interpolation objects for gamma ray attenuation[function of E and z]
+2) OpenMP pragma parallelises the loop over galaxies independently
+    - stellar surface mass density
+    - star fomration rate per area
+    - gas surface density
+    - Area inside the effecitve radius
+    - gas velocity dispersion
+    - Dust temperature
+3) Logarihmic energy grid for 
+    - cosmic ray protons
+    - cosmic ray electrons
+    - gamma ray 
+4) Allocated 2d array for CR transport using nested malloc loops
+5) parallelises the loop over each galaxy
+    - gas scale height
+    - mid plane hydrogen density
+    - Total gas density
+    - Turbulent velocity scale
+    - Ion Alfven speed
+    - Alfvenic break scale
+    - Magnetic field strength
+    - Halo Magnetic field
+6)Normalization constant of the assumed CR spectral shape:
+    - protons
+    - primary electrons
+7) energy dependent diffusion coefficients and electron transport velocity(in for loop):
+    - protons
+    - primary electrons
+    - secondary electrons
+8) calorimetry fraction at each energy fraction
+9) writes 2d calorimetry table
+10) memory allocation for optical depth
+    - gamma-gamma pair production
+    - attenuation due to EBL
+11) load IC and BS tables and synchrotron kernel
+12) Compute radiation and Magnetic energy densities
+13) Calculate loss times for disk and halo
+    - synchrotron
+    - BS
+    - IC
+    - Ionisation
+    - diffusion loss
+14)proton los times
+    - proton proton collision
+    - diffusion escape
+15) matrices
+    - pion decay spectrum
+    - f_calibrated pion decay spectrum
+    - neutrino
+16) spectra
+    - IC primary for two zones for primary and secondary electrons
+    - bremsstrahlung for primary and secondary
+    - synchrotron for two zones for primary and secondary electron
+    - electron injection for primary and secondary and two zones
+    - steady state for two zones primary and secondary
+17) gsl spline object(rapid evaluation)
+    - diffusion coefficients
+    - injection spectra
+    - steady-state spectra
+    - IC kernel
+    - gamma-ray yield functions
+18) parallel loop pragma omp:
+    - set up photon field(IC target fields)
+    - compute proton Normalization and density
+    - for zone1 and zone2 primary and secondary
+        - diffusion coefficient
+        - electron injection 
+    - steady state electron spectrum for zone1 and zone2
+    - computes gamma emmisivity for :
+        - pionic gamma emission
+        - IC emission
+        - BS emission
+        - SY emission
+        - IC and SY for zone 2; no attenuation
+        - alternate pion and neutrinos
+        - free-free emission
+
+19) in pragma loop
+    - combine direct+ cascade observed emission
+    - build a spline over energy
+    - integrate number of gamma ray photons
+    - Total luminosity 
+    - total photon
+
+does this explain the complete file adequately

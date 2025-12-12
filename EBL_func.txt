@@ -1,0 +1,11 @@
+1) Photon Background Characteristic Energies
+    {eps_EBL(), eps_CMB()}
+    - returns typical and C<B photon energy at redshift z 
+2) Critical cascade energy
+    {eps_gam(), eps_X()}
+    - defines the boundaries of the universal cascade spectrum
+    - eps_gam → maximum cascade gamma-ray energy
+    - eps_X → break between two power-law regimes
+3) universal cascade spectrum
+    {dndE_gam_casc()}
+    - implements broken power law

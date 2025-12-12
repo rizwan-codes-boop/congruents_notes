@@ -1,0 +1,3 @@
+This file implements diffusion-driven energy loss rates for cosmic-ray electrons
+using a spline-based diffusion coefficient, including its derivative and the corresponding
+diffusion escape timescale, with older fixed-power-law approximations preserved in comments.

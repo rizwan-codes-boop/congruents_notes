@@ -1,0 +1,3 @@
+This file defines all the standard grid/table data structures (1D/2D/3D), 
+along with functions to load, save, free, validate, and convert them 
+into spline objects for fast physics calculations.
