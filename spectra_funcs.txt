@@ -1,0 +1,4 @@
+1) Defines energy limits and thresholds
+    - Minimum and Max proton kinetic energy
+    - min max electron kinetic energy
+    

@@ -1,0 +1,8 @@
+1) Generates Grids for physical parameters
+    - 1D arrays for SY
+    - 2D arrays for BS and slices of IC
+    - 3D arrays for IC including temperature-depending fields like CMB and FIR
+2) Loads precomputed IC, BS and SY spectra interpolates and combines components
+3) Builds 2D spline interpolations for IC spectra for a given galaxy and photon parameters
+
+3) outputs data arrays or splines ready for further calculations or plotting
