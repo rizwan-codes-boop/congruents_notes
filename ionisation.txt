@@ -1,0 +1,6 @@
+This header implements low-energy energy loss processes for cosmic-ray electrons in the interstellar medium (ISM), specifically:
+
+- ionisation losses in neutral gas
+- plasma (Coulomb) losses
+- their energy derivatives (for transport solvers)
+- corresponding loss timescales

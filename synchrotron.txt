@@ -1,0 +1,5 @@
+This file implements synchrotron radiation physics for relativistic electrons, including:
+- the universal synchrotron kernel F(x)
+- precomputed spline tables for fast evaluation
+- energy loss rates
+- cooling timescales

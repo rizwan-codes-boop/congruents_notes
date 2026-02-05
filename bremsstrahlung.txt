@@ -1,0 +1,6 @@
+This header implements electron–ion bremsstrahlung for cosmic-ray electrons in the ISM. It provides:
+
+- the differential bremsstrahlung cross-section
+- lookup-table construction (1D → 2D spline)
+- emission kernel for electron energy losses
+- approximate and fully integrated bremsstrahlung loss timescales
