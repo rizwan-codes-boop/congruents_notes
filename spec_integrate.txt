@@ -1,0 +1,9 @@
+Summary
+Integrates differential spectra and photon fields to obtain total energy rates or radiation energy density, mainly by changing to logarithmic energy and using Cubature.
+
+Functions
+spec_integrate_gso1D: Integrates E times a spline over its full range and frees the supplied spline wrapper.
+spec_integrate_gso1D_lim: Integrates E times a spline between caller-supplied limits.
+spec_integrate: Builds a temporary spline from arrays and integrates its energy-weighted spectrum.
+ISRF_integrate__GeVcmm3: Integrates E times a photon-number function to obtain radiation energy density.
+F (inside each function): Supplies the appropriate logarithmic-energy integrand to Cubature.

@@ -1,0 +1,6 @@
+Summary
+Implements the radio free-free Gaunt factor and absorption coefficient for ionised gas using Draine-style approximations.
+
+Functions
+gaunt_ff: Approximates the dimensionless free-free Gaunt factor from ion charge, frequency and temperature.
+kap_nu__cmm1: Computes the free-free absorption coefficient from electron/ion densities, charge, frequency and temperature.

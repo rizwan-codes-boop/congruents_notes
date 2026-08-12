@@ -1,4 +1,0 @@
-- Initialilzes halo mass relation parameters as 1D splines in redshift
-- Computes halo mass from stellar mass
-- Converts light-based size to mass-based size
-- Converts mass based size to virial radius

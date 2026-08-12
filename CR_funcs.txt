@@ -1,0 +1,14 @@
+Summary
+Combines inverse-Compton, bremsstrahlung, synchrotron, ionisation, plasma and diffusion terms into total electron transition rates, continuous losses and cooling times for the disc and halo.
+
+Functions
+P_total__GeVm1sm1: Sums inverse-Compton transitions over all radiation fields and adds bremsstrahlung for an electron moving to a lower energy.
+dGammadlogEf_total__logGeVm1sm1: Returns the same combined transition rate per logarithmic final-energy interval.
+dEdtm1_total_disc__GeVsm1: Adds continuous synchrotron and neutral-gas ionisation losses in the disc.
+dEdtm1_total_halo__GeVsm1: Adds continuous synchrotron and plasma/Coulomb losses in the halo.
+deldelEm1dEdtm1_total__sm1: Adds the energy derivatives of disc synchrotron and ionisation losses.
+deldelEm1dEdtm1_total_z2__sm1: Adds the energy derivatives of halo synchrotron and plasma losses.
+tau_total__s: Combines IC, bremsstrahlung, diffusion, synchrotron and ionisation rates into one effective disc lifetime.
+tau_total_nodiff__s: Combines radiative and ionisation losses while deliberately excluding diffusion.
+tau_total_all__s: Computes a disc lifetime using the fully integrated IC kernel and diffusion.
+tau_total_all_z2__s: Computes the halo counterpart, using plasma losses instead of neutral-gas ionisation.

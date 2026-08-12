@@ -1,5 +1,10 @@
-This file implements synchrotron radiation physics for relativistic electrons, including:
-- the universal synchrotron kernel F(x)
-- precomputed spline tables for fast evaluation
-- energy loss rates
-- cooling timescales
+Summary
+Builds the universal synchrotron kernel and provides synchrotron energy-loss rates, derivatives and cooling times for relativistic electrons in a magnetic field.
+
+Functions
+init_gso_1D_sync: Numerically integrates x times the K_(5/3) Bessel tail over a chosen grid and returns a spline.
+init_do_1D_sync: Builds the same logarithmic synchrotron-kernel table as a serialisable data_object_1D.
+F_sync (inside both initialisers): Supplies the Bessel-function integrand to cubature.
+dEdtm1_sync__GeVsm1: Computes the negative synchrotron energy-loss rate from electron Lorentz factor and B^2.
+deldelEm1dEdtm1_sync__sm1: Returns the energy derivative of the synchrotron loss rate.
+tau_sync__s: Converts the synchrotron loss rate into a cooling time.

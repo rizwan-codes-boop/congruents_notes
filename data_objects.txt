@@ -1,3 +1,22 @@
-This file defines all the standard grid/table data structures (1D/2D/3D), 
-along with functions to load, save, free, validate, and convert them 
-into spline objects for fast physics calculations.
+Summary
+Defines heap-backed 1D, 2D and 3D table structures plus an IC table bundle, with routines for memory management, text serialisation, validation, initialisation and conversion to GSL splines.
+
+Functions
+data_object_1D_free: Frees the coordinate and value arrays in a 1D table.
+data_object_2D_free: Frees both coordinate arrays and the flattened value array in a 2D table.
+data_object_3D_free: Frees all axes and every 2D value slice in a 3D table.
+IC_object_free: Frees all 2D and 3D tables held by an IC_object.
+write_do1D: Serialises a 1D table and its limits to text.
+write_do2D: Serialises a 2D table and its limits to text.
+write_do3D: Serialises a temperature-indexed 3D table and its limits to text.
+do1D_to_gso1D: Converts a data_object_1D into a GSL spline wrapper.
+do2D_to_gso2D: Converts a data_object_2D into a GSL 2D spline wrapper.
+read_do1D: Allocates and loads a 1D table from its text format.
+read_do2D: Allocates and loads a 2D table from its text format.
+read_do3D: Allocates and loads a 3D table from its text format.
+check_do1D: Checks that a 1D table has the requested size and limits.
+check_do2D: Checks that a 2D table has the requested sizes and limits.
+check_do3D: Checks sizes and verifies that a 3D table covers the requested ranges.
+check_do3D_FIELD: Derives a radiation-field temperature grid and validates a 3D table against it.
+init_do2D: Deep-copies arrays into a new 2D table and records their limits.
+init_do1D: Deep-copies arrays into a new 1D table and records its limits.

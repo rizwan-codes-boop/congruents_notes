@@ -1,8 +1,17 @@
-1) Generates Grids for physical parameters
-    - 1D arrays for SY
-    - 2D arrays for BS and slices of IC
-    - 3D arrays for IC including temperature-depending fields like CMB and FIR
-2) Loads precomputed IC, BS and SY spectra interpolates and combines components
-3) Builds 2D spline interpolations for IC spectra for a given galaxy and photon parameters
+Summary
+Coordinates creation, loading, validation, temperature interpolation and galaxy-specific assembly of inverse-Compton, bremsstrahlung and synchrotron lookup data.
 
-3) outputs data arrays or splines ready for further calculations or plotting
+Functions
+CMB_num: Calculates the required number of CMB temperature slices.
+FIR_num: Calculates the required number of FIR temperature slices.
+CMB_lim: Rounds the CMB temperature range to table limits.
+FIR_lim: Rounds the FIR temperature range to table limits.
+do3D_FIELD_array: Allocates and fills the temperature axis of a 3D field table.
+do2D_IC: Calls a selected IC table builder for one blackbody temperature.
+do3D_IC: Builds a stack of 2D IC tables across a temperature grid.
+load_IC_do_files: Reads all IC tables, regenerates invalid or missing ones, writes replacements and returns them as an IC_object.
+load_BS_do_files: Reads or regenerates the bremsstrahlung lookup table.
+load_SY_do_files: Reads or regenerates the synchrotron-kernel lookup table.
+construct_IC_gso2D: Interpolates temperature-dependent CMB/FIR tables, applies galaxy dilution factors and sums all radiation components into one IC spline.
+return_IC_gso2D: Returns six separate galaxy-scaled IC splines for CMB, FIR, 3000 K, 4000 K, 7500 K and UV fields.
+write_ICspectra: Evaluates each radiation component for four steady-state electron populations and writes the resulting 24 spectra.

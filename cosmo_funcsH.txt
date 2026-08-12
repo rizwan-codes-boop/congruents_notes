@@ -1,0 +1,13 @@
+Summary
+Provides standard cosmological expansion, distance and comoving-volume calculations using parameters from cosmo_params.h and numerical GSL integration.
+
+Functions
+E_z: Returns the dimensionless Hubble expansion rate E(z).
+d_c_MPc: Integrates 1/E(z) between two redshifts to obtain line-of-sight comoving distance.
+f (inside d_c_MPc): Supplies 1/E(z) to the GSL integrator.
+d_m_MPc: Converts comoving distance to transverse comoving distance for flat, open or closed curvature.
+d_l_MPc: Returns luminosity distance, (1+z) times transverse comoving distance.
+d_a_MPc: Returns angular-diameter distance, transverse distance divided by (1+z).
+dV_c: Returns the differential comoving volume per steradian and redshift.
+Vc_dOm_MPc3srm1: Integrates dV_c between two redshifts.
+f (inside Vc_dOm_MPc3srm1): Supplies dV_c(z) to the GSL integrator.

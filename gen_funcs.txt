@@ -1,0 +1,5 @@
+Summary
+Provides a general memory helper for dynamically allocated two-dimensional arrays.
+
+Functions
+free2D: Frees each row of a double-pointer array and then frees the outer pointer.

@@ -1,0 +1,12 @@
+Summary
+Defines characteristic EBL/CMB photon energies and a simple broken-power-law electromagnetic cascade spectrum after gamma-ray absorption.
+
+Functions
+eps_EBL: Returns the adopted characteristic EBL photon energy at redshift z.
+eps_CMB: Returns the adopted characteristic CMB photon energy at redshift z.
+eps_gam: Returns the pair-production-related upper cascade energy.
+eps_X: Returns the break energy between the two cascade power-law branches.
+dndE_gam_casc: Evaluates the cascade spectrum, proportional to E^-3/2 below eps_X and E^-2 above it.
+
+Commented code
+Cascade normalisation, EBL attenuation and alternative integration routines are disabled reference implementations.

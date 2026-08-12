@@ -1,6 +1,10 @@
-This header implements low-energy energy loss processes for cosmic-ray electrons in the interstellar medium (ISM), specifically:
+Summary
+Calculates continuous electron losses in neutral gas and ionised plasma, their energy derivatives and their cooling times.
 
-- ionisation losses in neutral gas
-- plasma (Coulomb) losses
-- their energy derivatives (for transport solvers)
-- corresponding loss timescales
+Functions
+dEdtm1_ion__GeVsm1: Computes neutral-hydrogen/helium excitation and ionisation energy loss.
+deldelEm1dEdtm1_ion__sm1: Returns the energy derivative needed by the steady-state transport solver.
+tau_ion__s: Converts the ionisation loss rate into a cooling time.
+dEdtm1_plasma__GeVsm1: Computes Coulomb/plasma losses using the plasma frequency.
+deldelEm1dEdtm1_plasma__sm1: Returns the energy derivative of the plasma loss rate.
+tau_plasma__s: Converts the plasma loss rate into a cooling time.

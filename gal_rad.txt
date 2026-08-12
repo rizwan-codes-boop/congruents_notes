@@ -1,49 +1,33 @@
-1)Tdust
-    - Computes dust temperature (K) using an empirical relation from Magnelli+2018. 
-         Depends on redshift, SFR, and stellar mass
-2)Luminosity relations for Dustpedia galaxies
-    {Labs_Lsol(), LFIR_Lsol(), Lobs_old__Lsol(...), L3000K__Lsol(), L4000K__Lsol(),  Lobs_young__Lsol(), L7500K__Lsol(), LUV__Lsol()}
-    - These functions convert galaxy properties (SFR, M*) into effective luminosities used for radiation fields.
-3) Photon number density functions(planck's Law)
-    {dndEphot_BB__cmm3GeVm1(),dndEphot_modBB__cmm3GeVm1() }
-    - returns blackbody photon number density spectrum(and modified{by multiplying by power Law}) at energy E for a given temperature
-4) UV Mattis/ Driane spectrum
-    - piecewise defined photon density spectrum for the UV radiation field modeled by Mattis(Draune-like)
-    - depends on wavelength ranges
-5) blackbody helper functions
-    {dndE_BB__cmm3GeVm1(), dndE_modBB__cmm3GeVm1()}
-    - same as earlier planck functions but temperature is passed directly
-    Used in total radiation calculations below
-6) radiation energy densities
-    {u_rad_BB__GeVcmm3(),u_rad_modBB__GeVcmm3(), u_rad_UVMattis__GeVcmm3() }
-    - computes energy density for BB, modified BB and UV mattis fields
-7) Peak energy of blackbody spectra
-    {E_BB_peak__GeV(), E_modBB_peak_GeV()}
-    - Returns the energy where the Planck or modified spectrum peaks.
-    useful for plotting
-8) Dilution factor
-    C_dil
-    - Converts intrinsic luminosity into actual radiation density inside galaxy by spreading light over its geometry
-9) Compute all 5 dilution factors at once
-    Cdil 
-    - Given galaxy properties (T, dust T, M*, SFR, size), compute 5 dilution factors:
-        - FIR
-        - 3000K
-        - 4000K
-        - 7500K
-        - UV Mattis
-    this is the radiation-field setup for a galaxy
-10) Total photon number density spectrum
-    -main function
-    - constructs the entire radiation of a galaxy by summing:
-        - CMB blackbody
-        - FIR modified blackbody
-        - 3000K blackbody
-        - 4000K blackbody
-        - 7500K blackbody
-        - UV Mattis field
-    - All multiplied by appropriate dilution factors.
-    - This will be used for IC scattering
-11) photon number helper functions
-    {dndEphot_CMB__cmm3GeVm1(), dndEphot_FIR__cmm3GeVm1(), dndEphot_3000__cmm3GeVm1(), dndEphot_4000__cmm3GeVm1(), dndEphot_7500__cmm3GeVm1(), dndEphot_UV__cmm3GeVm1()}
-    - returns photon number density for debugging/plotting.
+Summary
+Builds a galaxy interstellar radiation field from the CMB, far-infrared dust, optical stellar blackbodies and a UV Mattis/Draine component, including empirical luminosities and dilution factors.
+
+Functions
+Tdust__K: Estimates dust temperature from redshift and specific star-formation rate.
+Labs__Lsol: Fits the dust-absorbed luminosity from star-formation rate.
+LFIR__Lsol: Uses the absorbed luminosity as the far-infrared luminosity.
+Lobs_old__Lsol: Fits luminosity from the old stellar population using stellar mass.
+L3000K__Lsol: Assigns 57.4 percent of old-star luminosity to the 3000 K component.
+L4000K__Lsol: Assigns 42.6 percent of old-star luminosity to the 4000 K component.
+Lobs_young__Lsol: Fits young-star luminosity from SFR with separate low- and high-SFR branches.
+L7500K__Lsol: Assigns 76.3 percent of young-star luminosity to the 7500 K component.
+LUV__Lsol: Assigns 23.7 percent of young-star luminosity to the UV component.
+dndEphot_BB__cmm3GeVm1: Evaluates Planck photon number density using temperature in params[0].
+dndEphot_modBB__cmm3GeVm1: Applies an E/E0 emissivity factor to the Planck spectrum for FIR dust.
+dndEphot_UVMattis__cmm3GeVm1: Evaluates the piecewise UV Mattis/Draine photon spectrum by wavelength.
+dndE_BB__cmm3GeVm1: Direct-temperature form of the blackbody photon spectrum.
+dndE_modBB__cmm3GeVm1: Direct-temperature form of the modified FIR blackbody.
+u_rad_BB__GeVcmm3: Returns blackbody energy density proportional to T^4.
+u_rad_modBB__GeVcmm3: Returns the integrated modified-blackbody energy density proportional to T^5.
+u_rad_UVMattis__GeVcmm3: Returns the fixed normalisation energy density of the UV template.
+E_BB_peak__GeV: Returns the photon-number peak energy of a blackbody.
+E_modBB_peak_GeV: Returns the peak energy of the modified blackbody.
+C_dil: Converts component luminosity and galaxy size into a dimensionless radiation-field dilution.
+Cdils: Computes dilution factors for FIR, 3000 K, 4000 K, 7500 K and UV components.
+dndEphot_total__cmm3GeVm1: Sums the CMB and all diluted galactic components into the total photon spectrum.
+dndEphot_CMB__cmm3GeVm1: Returns only the CMB photon component.
+dndEphot_FIR__cmm3GeVm1: Returns only the diluted FIR dust component.
+dndEphot_3000__cmm3GeVm1: Returns only the diluted 3000 K stellar component.
+dndEphot_4000__cmm3GeVm1: Returns only the diluted 4000 K stellar component.
+dndEphot_7500__cmm3GeVm1: Returns only the diluted 7500 K stellar component.
+dndEphot_UV__cmm3GeVm1: Returns only the diluted UV component.
+write_radspecs: Samples every radiation component for each galaxy and writes the component and total spectra.

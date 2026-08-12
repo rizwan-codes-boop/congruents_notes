@@ -1,3 +1,7 @@
-This file implements diffusion-driven energy loss rates for cosmic-ray electrons
-using a spline-based diffusion coefficient, including its derivative and the corresponding
-diffusion escape timescale, with older fixed-power-law approximations preserved in comments.
+Summary
+Models energy-dependent electron escape through diffusion using a supplied diffusion-coefficient spline and a vertical scale height.
+
+Functions
+dEdtm1_diff__GeVsm1: Converts D(E) into an effective negative energy-loss/escape rate, -E D/h^2.
+deldelEm1dEdtm1_diff__sm1: Differentiates that rate with respect to energy using the spline derivative.
+tau_diff__s: Returns the corresponding diffusion time, -E/(dE/dt).

@@ -1,0 +1,5 @@
+Summary
+Small compilation wrapper that includes the cosmology implementation and provides a no-op executable entry point.
+
+Functions
+main: Immediately exits successfully; it exists only to compile/link the cosmology header as a standalone program.

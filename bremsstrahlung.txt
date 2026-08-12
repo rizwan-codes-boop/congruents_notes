@@ -1,6 +1,15 @@
-This header implements electron–ion bremsstrahlung for cosmic-ray electrons in the ISM. It provides:
+Summary
+Implements electron bremsstrahlung cross-sections, lookup tables, emission kernels and approximate or integrated cooling times in hydrogen gas.
 
-- the differential bremsstrahlung cross-section
-- lookup-table construction (1D → 2D spline)
-- emission kernel for electron energy losses
-- approximate and fully integrated bremsstrahlung loss timescales
+Functions
+dsigma_BSdEgamm1__mbGeVm1: Evaluates the differential bremsstrahlung cross-section, switching between tabulated atomic screening and the unscreened limit.
+init_gso2D_BS: Samples the cross-section over photon and electron energy and returns a 2D spline.
+init_do_2D_BS: Builds the same logarithmic lookup table as a serialisable data_object_2D.
+P_BS__GeVm1sm1: Converts the cross-section spline into an electron transition rate in gas of density n_H.
+tau_BS__s: Estimates the bremsstrahlung cooling time with low- and high-energy analytic formulae.
+fac_Delta (inside tau_BS__s): Linearly interpolates the screening factor used by the high-energy approximation.
+tau_BS_fulltest__s: Numerically integrates the emitted energy over final electron energy to obtain a loss time.
+F_BS_out (inside tau_BS_fulltest__s): Supplies the energy-weighted bremsstrahlung transition kernel to cubature.
+
+Commented code
+sigma_BS__mb and its Phi helpers are an older, inactive implementation retained for reference.
