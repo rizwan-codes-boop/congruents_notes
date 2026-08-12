@@ -1,19 +1,32 @@
 Summary
-Discretises the steady-state cosmic-ray electron transport equation on logarithmic energy bins. It combines continuous losses, diffusion, inverse-Compton and bremsstrahlung transitions, then solves linear systems for two injected electron populations in either the disc or halo.
+Discretises the steady-state cosmic-ray electron transport equation on logarithmic energy bins. It combines continuous losses, diffusion, 
+inverse-Compton and bremsstrahlung transitions, then solves linear systems for two injected electron populations in either the disc or halo.
 
 Functions
 F_Gamma_2D_2_log: Cubature callback for transition rates between logarithmic initial- and final-energy bins.
+
 F_Gamma_i0_2D_2_log: Callback for transitions from a modelled bin to energies below the grid.
+
 F_Gamma_ii_2D_2_log: Callback for energy lost within the same bin.
+
 F_Q_i_log: Integrates a number-injection spline over a logarithmic energy bin.
+
 F_D_2_log: Integrates the diffusion coefficient and its log-energy moment within a bin.
+
 F_Gamma_i0_2D_2_log_E: Energy-weighted below-grid transition callback for the conserving scheme.
+
 F_Gamma_ii_2D_4_log_E: Energy-weighted same-bin transition callback.
+
 F_Gamma_2D_4_log_E: Returns four moments needed to conserve energy in transitions between two bins.
+
 F_EdotDE_2_log_E: Integrates combined diffusion and continuous-loss transport terms and their log-energy moment.
+
 F_QE2_i_log_E: Integrates energy-squared-weighted injection for the conserving scheme.
+
 CRe_steadystate_solve: Builds the energy-conserving transport matrix, solves it for two injection spectra and returns non-negative steady-state splines.
+
 CRe_steadystate_solve_number: Alternative number-conserving solver that uses number-weighted transition and injection integrals.
+
 solve_system (inside both solvers): Uses GSL LU decomposition to solve a matrix equation and clips negative populations to zero.
 
 Commented code

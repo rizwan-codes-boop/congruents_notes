@@ -1,62 +1,121 @@
 Summary
-Provides the main physical formulae used by spectra.c: galaxy scaling relations, proton-proton and pion production, cosmic-ray injection, gamma-ray and neutrino production, pair and free-free absorption, and bremsstrahlung, inverse-Compton, synchrotron and thermal emission integrals. Large commented sections are obsolete experiments and are not compiled.
+Provides the main physical formulae used by spectra.c: galaxy scaling relations, proton-proton and pion production, cosmic-ray injection, 
+gamma-ray and neutrino production, pair and free-free absorption, and bremsstrahlung, inverse-Compton, synchrotron and thermal emission integrals. 
+Large commented sections are obsolete experiments and are not compiled.
 
 Functions
 sigma_gas_Yu__kmsm1: Estimates gas velocity dispersion from total star-formation rate.
+
 sigma_star_Bezanson__kmsm1: Estimates stellar velocity dispersion from stellar mass and effective radius.
+
 K_nu (inside sigma_star_Bezanson__kmsm1): Returns the Sersic-dependent virial coefficient; the caller fixes n=1.
+
 Sigma_gas_Shi_iKS__Msolpcm2: Inverts an empirical star-formation law to infer gas surface density.
+
 s: Returns the proton-proton centre-of-mass invariant s from projectile kinetic energy.
+
 gam_CM: Returns the centre-of-mass Lorentz factor.
+
 E_pi_CM: Returns the maximum neutral-pion energy in the centre-of-mass frame.
+
 P_pi_CM: Converts that pion energy to momentum.
+
 beta_CM: Returns the centre-of-mass speed in units of c.
+
 E_pi_LAB_max: Boosts the maximum pion energy into the laboratory frame.
+
 sigma_tot_mb: Returns fitted elastic plus inelastic proton-proton cross-sections.
+
 sigma_inel__mb: Returns the fitted inelastic proton-proton cross-section above pion threshold.
+
 sigma_piplusX__mb: Fits inclusive positive-pion production over several proton-energy regimes.
+
 sigma_piplusd__mb: Fits the exclusive positive-pion plus deuteron channel.
+
 sigma_piminusX__mb: Fits inclusive negative-pion production.
+
 sigma_piC__mb: Averages the fitted charged-pion production channels.
+
 A_max: Computes the peak gamma-ray differential cross-section normalisation from neutral-pion production fits.
+
 b1, b2 and b3 (inside A_max): Select energy-dependent fit coefficients.
+
 sigma_1pi_mb and sigma_2pi_mb (inside A_max): Model single- and double-pion cross-sections near threshold.
+
 n_pi_low and n_pi_high (inside A_max): Estimate pion multiplicity at intermediate and high energies.
+
 out (inside n_pi_high): Evaluates the high-energy multiplicity fit for a supplied coefficient set.
+
 sigma_pi_mb (inside A_max): Chooses the appropriate pion-production prescription by proton energy.
+
 G and eps (inside A_max): Apply a high-energy nuclear enhancement correction.
+
 dsig_dEg: Returns the differential gamma-ray cross-section from neutral-pion decay.
+
 alpha, kappa, mu, beta, gamma and F (inside dsig_dEg): Build the piecewise spectral shape and its energy-dependent exponents.
+
 J: Evaluates an exponentially cut-off power law in particle momentum, expressed per kinetic energy.
+
 C_norm_E: Integrates T*J(T) for unit amplitude to obtain an injection-energy normalisation.
+
 f (inside C_norm_E): Supplies the injection-energy integrand to Cubature.
+
 eps_pi: Integrates the proton distribution, cross-section and calorimetry fraction to obtain pion-decay gamma emissivity.
+
 f (inside eps_pi): Supplies the calorimetry-weighted pion emissivity integrand.
+
 eps_pi_fcal1: Computes the same pion emissivity with perfect calorimetry (f_cal=1).
+
 f_fcal1 (inside eps_pi_fcal1): Supplies the perfect-calorimetry integrand.
+
 sigma_gg_BW__mb: Evaluates the Breit-Wheeler gamma-gamma pair-production cross-section above threshold.
+
 tau_gg_gal_BW: Integrates pair production over a galaxy photon field to obtain optical depth.
+
 F_taugg (inside tau_gg_gal_BW): Supplies photon density times pair-production cross-section to Cubature.
+
 Heaviside: Returns zero for negative arguments and one otherwise.
+
 q_pi: Approximates the charged-pion source spectrum from the parent proton distribution.
+
 f_nu_mu2: Returns the muon-decay muon-neutrino spectrum, also reused for secondary electrons.
+
 g_nu_mu, h_nu_mu1 and h_nu_mu2 (inside f_nu_mu2): Supply the two kinematic branches of that decay spectrum.
+
 f_nu_e: Returns the electron-neutrino spectrum from muon decay.
+
 g_nu_e, h_nu_e1 and h_nu_e2 (inside f_nu_e): Supply its two kinematic branches.
+
 q_nu: Integrates prompt and muon-decay contributions to the neutrino source spectrum.
+
 F_numu2_nue and F_numu1 (inside q_nu): Supply the secondary and prompt neutrino integrands.
+
 q_e: Integrates charged-pion/muon decay to obtain the secondary electron injection spectrum.
+
 F_e (inside q_e): Supplies the secondary-electron decay integrand.
+
 tau_FF_K21: Computes free-free optical depth from local density, ionisation fraction, scale height and temperature.
+
 tau_FF_MK: Computes free-free optical depth from star-formation surface density using ionisation/recombination balance.
+
 eps_FF: Converts blackbody source intensity and free-free optical depth into thermal free-free emission, with a series expansion at tiny depth.
+
 eps_BS_3: Integrates the bremsstrahlung cross-section over a steady-state electron spline.
+
 F_BS (inside eps_BS_3): Supplies the electron-weighted bremsstrahlung emissivity integrand.
+
 eps_IC_3: Integrates an IC production lookup table over a steady-state electron spline.
+
 F_IC (inside eps_IC_3): Supplies the electron-weighted IC emissivity integrand.
+
 eps_SY_4: Integrates the universal synchrotron kernel over a steady-state electron spline.
+
 F_SY (inside eps_SY_4): Supplies the electron-weighted synchrotron emissivity integrand.
+
 N_gam_tot_obs: Integrates a spectrum wrapper between two energies to obtain total photon rate.
+
 E_gam_tot: Integrates E times a raw GSL spectrum to obtain total emitted energy.
+
 N_gam_tot: Integrates a raw GSL spectrum to obtain total photon number.
+
 f_int_Ngt (inside each total function): Supplies the relevant spectrum or energy-weighted spectrum to Cubature.

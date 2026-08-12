@@ -3,5 +3,7 @@ Models energy-dependent electron escape through diffusion using a supplied diffu
 
 Functions
 dEdtm1_diff__GeVsm1: Converts D(E) into an effective negative energy-loss/escape rate, -E D/h^2.
+
 deldelEm1dEdtm1_diff__sm1: Differentiates that rate with respect to energy using the spline derivative.
+
 tau_diff__s: Returns the corresponding diffusion time, -E/(dE/dt).

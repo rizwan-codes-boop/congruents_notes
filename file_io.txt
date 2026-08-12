@@ -3,6 +3,9 @@ Contains small output helpers for paths, numeric arrays and attenuated spectra.
 
 Functions
 string_cat: Allocates and returns the concatenation of two strings.
+
 write_1D_file: Writes an optional label and one row of numeric values, then frees the supplied path.
+
 write_2D_file: Writes an optional label and a rectangular numeric table, then frees the supplied path.
+
 write_2D_spec_file: Applies internal and EBL attenuation, distance scaling and E^2 weighting while writing one spectrum per galaxy.

@@ -3,6 +3,9 @@ Implements empirical redshift-dependent stellar-to-halo mass and galaxy-to-halo 
 
 Functions
 halo_mass_init: Builds splines of the Rodriguez-Puebla/Behroozi relation parameters versus redshift.
+
 halo_mass__Msol: Evaluates those parameters to infer halo mass from stellar mass and redshift.
+
 R_half_mass__kpc: Converts observed half-light radius to half-mass radius using redshift-dependent fits.
+
 R_vir__kpc: Inverts an empirical galaxy-halo size relation to estimate virial radius.

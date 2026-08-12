@@ -1,5 +1,6 @@
 Summary
-Precomputes expensive inverse-Compton, bremsstrahlung and synchrotron lookup tables for the range required by an input galaxy catalogue, so later simulations can reuse them.
+Precomputes expensive inverse-Compton, bremsstrahlung and synchrotron lookup tables for the range required by an input galaxy catalogue, 
+so later simulations can reuse them.
 
 Functions
 main: Reads the catalogue and data directory, derives galaxy gas, dust and magnetic-field ranges, chooses lookup limits, then loads or generates and stores all interpolation objects.

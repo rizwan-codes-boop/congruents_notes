@@ -1,5 +1,10 @@
 Summary
-This is the main CONGRuENTS simulation. It reads a galaxy catalogue and EBL attenuation table, derives each galaxy's gas, turbulence, magnetic and radiation properties, solves two-zone primary and secondary cosmic-ray electron populations, computes pion, neutrino, inverse-Compton, bremsstrahlung, synchrotron and free-free spectra, applies attenuation and distance scaling, and writes diagnostic and observable outputs.
+This is the main CONGRuENTS simulation. It reads a galaxy catalogue and EBL attenuation table, derives each galaxy's gas, turbulence, magnetic 
+and radiation properties, solves two-zone primary and secondary cosmic-ray electron populations, computes pion, neutrino, inverse-Compton, 
+bremsstrahlung, synchrotron and free-free spectra, applies attenuation and distance scaling, and writes diagnostic and observable outputs.
 
 Functions
-main: Orchestrates the full run. Its main stages are input/interpolator setup; galaxy structural and diffusion calculations; lookup-table loading; disc and halo steady-state solves; emission and loss-time calculations; redshifting/attenuation; output writing; and memory cleanup. Galaxy-level work is parallelised with OpenMP.
+main: Orchestrates the full run. Its main stages are input/interpolator setup; galaxy structural and diffusion calculations; lookup-table 
+
+loading; disc and halo steady-state solves; emission and loss-time calculations; redshifting/attenuation; output writing; and memory cleanup. 
+Galaxy-level work is parallelised with OpenMP.

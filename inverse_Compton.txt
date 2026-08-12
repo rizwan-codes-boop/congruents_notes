@@ -1,28 +1,50 @@
 Summary
-Implements inverse-Compton scattering with the Klein-Nishina kernel, builds 2D lookup tables, evaluates electron transition rates and derives IC cooling times. It also contains diagnostic consistency tests.
+Implements inverse-Compton scattering with the Klein-Nishina kernel, builds 2D lookup tables, evaluates electron transition rates and 
+derives IC cooling times. It also contains diagnostic consistency tests.
 
 Functions
 test_IC_interp_obj: Integrates IC spectrum and transition lookup tables and prints an energy-conservation comparison.
+
 int_F_IC (inside test_IC_interp_obj): Supplies the energy-weighted 2D spline integrand used by that comparison.
+
 d3NdtdEgamdEphot_sm1GeVm2: Evaluates the Jones/Blumenthal-Gould scattered-photon kernel for one electron and target-photon energy.
+
 G (inside d3NdtdEgamdEphot_sm1GeVm2): Evaluates the dimensionless Klein-Nishina spectral shape.
+
 d3NdtdEfdEphot_sm1GeVm2: Evaluates an alternative kernel expressed in final electron energy.
+
 init_gso_2D_IC: Integrates the photon field over a grid and returns an IC photon-production spline versus output photon and electron energy.
+
 init_gso_2D_IC_Gamma: Builds a spline of electron down-scattering transitions versus lost energy and initial electron energy.
+
 init_do_2D_IC: Builds the photon-production lookup table as a serialisable data_object_2D.
+
 init_do_2D_IC_Gamma: Builds the electron-transition lookup table as a serialisable data_object_2D.
+
 F_IC (inside each init function): Integrates the single-photon IC kernel over the configured target photon spectrum.
+
 P_IC__GeVm1sm1: Reads an electron transition rate from the IC lookup spline for E_final < E_initial.
+
 tau_IC__s: Approximates the IC cooling time with the Fang et al. Klein-Nishina correction.
+
 Y (inside tau_IC__s): Supplies the piecewise Klein-Nishina correction from low to high x.
+
 tau_IC_fulltest__s: Integrates the transition spline over final electron energy to calculate a cooling time.
+
 tau_IC_gamspec__s: Integrates low- and high-energy IC spectrum splines to calculate the same loss time from emitted photons.
+
 F_IC_out (inside both tau functions): Supplies the energy-weighted IC integrand to cubature.
+
 dEdtm1_IC__GeVsm1: Converts the spectrum-derived IC cooling time into a negative energy-loss rate.
+
 test_IC_integration: Compares total power obtained from photon spectra with power obtained from the transition kernel.
+
 F_IC_Spec (inside test_IC_integration): Integrates an energy-weighted 1D photon spectrum.
+
 F_IC_ai (inside test_IC_integration): Integrates a 2D IC spectrum over electron energy at fixed photon energy.
+
 F_IC_P (inside test_IC_integration): Integrates the derived electron power curve.
+
 F_IC_Gamma (inside test_IC_integration): Integrates transition power over final electron energy.
 
 Commented code
